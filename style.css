@@ -1,0 +1,97 @@
+:root {
+            --pink: #ffafbd;
+            --rose: #ffc3a0;
+            --dark-pink: #ff4b2b;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, var(--pink), var(--rose));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            padding: 2rem;
+            max-width: 600px;
+        }
+
+        h1 { font-size: 3rem; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+
+        #timer {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            margin: 20px 0;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Heart Animation */
+        .heart {
+            color: var(--dark-pink);
+            font-size: 50px;
+            animation: beat .3s infinite alternate;
+        }
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+
+        /* Buttons */
+        .btn-group {
+            margin-top: 30px;
+            position: relative;
+            height: 100px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 10px;
+        }
+
+        #yesBtn { background-color: #4CAF50; color: white; }
+        #noBtn { background-color: #f44336; color: white; position: absolute; }
+
+        /* Flower Box */
+        #flowerContainer { font-size: 2rem; margin-top: 20px; }
+
+        /* Container for the floating photos */
+.balloon-container {
+    position: fixed;
+    bottom: -100px; /* Start below the screen */
+    z-index: 999;
+    pointer-events: none; /* Allows you to click through them */
+}
+
+.balloon-photo {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh) rotate(20deg);
+        opacity: 0;
+    }
+}

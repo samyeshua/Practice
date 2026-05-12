@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 2 Months! ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1>Happy 2nd Monthsary!</h1>
+        <p>I've loved every second of these last 60 days.</p>
+
+        <div id="timer">Loading our time together...</div>
+
+        <div id="flowerContainer"></div>
+        <button onclick="addFlower()" style="background: white;">Click for a flower 🌸</button>
+
+        <h3>Will you be my partner in crime forever?</h3>
+        
+        <div class="btn-group">
+            <button id="yesBtn" onclick="celebrate()">YES!</button>
+            <button id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+    const startDate = new Date(2026, 2, 12); 
+
+    function updateTimer() {
+        const now = new Date();
+        const diff = now - startDate;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('timer').innerHTML = 
+            `We have been together for:<br><b>${days} Days, ${hours} Hours, ${minutes} Minutes, and ${seconds} Seconds</b>`;
+    }
+
+    setInterval(updateTimer, 1000);
+
+    function moveButton() {
+        const btn = document.getElementById('noBtn');
+        const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+        
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+    }
+
+    function celebrate() {
+
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+
+        const photoUrls = [
+            '1st.jpg', 
+            '2nd.jpg',
+            '3rd.jpg',
+            '4th.jpg',
+            '5th.jpg',
+            '6th.jpg',
+            '7th.jpg'
+
+        ];
+
+        photoUrls.forEach((url, index) => {
+            setTimeout(() => {
+                const container = document.createElement('div');
+                container.className = 'balloon-container';
+
+                const randomX = Math.random() * 80 + 10;
+                container.style.left = randomX + 'vw';
+                
+                const img = document.createElement('img');
+                img.src = url;
+                img.className = 'balloon-photo';
+                
+                container.appendChild(img);
+                document.body.appendChild(container);
+
+                setTimeout(() => {
+                    container.remove();
+                }, 6000);
+            }, index * 500); 
+        });
+
+        setTimeout(() => {
+            alert("I knew you'd say yes! I love you! ❤️");
+        }, 1000);
+    }
+
+    function addFlower() {
+        const flowers = ['🌹', '🌸', '💐', '🌺', '🌷', '🌻'];
+        const randomFlower = flowers[Math.floor(Math.random() * flowers.length)];
+        const span = document.createElement('span');
+        span.innerHTML = randomFlower;
+        document.getElementById('flowerContainer').appendChild(span);
+    }
+</script>
+</body>
+</html>
